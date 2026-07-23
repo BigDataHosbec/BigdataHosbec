@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeartGold Randomlocke · Reglas del Grupo</title>
+<style>
+  :root{
+    --gold:#e8b923;
+    --gold-deep:#c9971a;
+    --ink:#1c1a17;
+    --panel:#211f1b;
+    --panel-2:#2a2823;
+    --card:#26241f;
+    --line:#3a372f;
+    --text:#f3ead5;
+    --muted:#b6ad97;
+    --red:#e0533d;
+    --green:#5bbd6a;
+    --blue:#5aa9e6;
+    --new:#7ad07f;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 50% -200px, #3a2f12 0%, transparent 60%),
+      linear-gradient(180deg,#161511 0%, #12110e 100%);
+    color:var(--text);
+    line-height:1.6;
+  }
+  a{color:var(--gold)}
+  .wrap{max-width:940px;margin:0 auto;padding:0 18px 80px}
+
+  /* HEADER */
+  header.hero{
+    text-align:center;
+    padding:54px 18px 30px;
+    position:relative;
+  }
+  .badge-top{
+    display:inline-block;
+    font-size:.78rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid var(--gold-deep);
+    border-radius:999px;
+    padding:5px 14px;
+    margin-bottom:18px;
+    background:rgba(232,185,35,.06);
+  }
+  h1{
+    font-size:clamp(2rem,6vw,3.4rem);
+    margin:.1em 0;
+    letter-spacing:.02em;
+    background:linear-gradient(180deg,#ffe98a,#e8b923 55%,#b8860b);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 2px 30px rgba(232,185,35,.15);
+    font-weight:800;
+  }
+  .subtitle{color:var(--muted);max-width:640px;margin:8px auto 0;font-size:1.02rem}
+  .hero-meta{
+    display:flex;gap:22px;justify-content:center;flex-wrap:wrap;
+    margin-top:22px;color:var(--muted);font-size:.9rem
+  }
+  .hero-meta b{color:var(--text)}
+
+  /* NAV */
+  nav.toc{
+    position:sticky;top:0;z-index:20;
+    background:rgba(18,17,14,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+    margin-bottom:14px;
+  }
+  nav.toc .inner{max-width:940px;margin:0 auto;padding:0 12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  nav.toc a{
+    white-space:nowrap;color:var(--muted);text-decoration:none;
+    font-size:.86rem;padding:6px 12px;border-radius:999px;transition:.15s;border:1px solid var(--line)
+  }
+  nav.toc a:hover{color:var(--ink);background:var(--gold)}
+
+  /* SECTIONS */
+  section{
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 26px 24px;
+    margin:20px 0;
+    scroll-margin-top:64px;
+  }
+  section h2{
+    display:flex;align-items:center;gap:12px;
+    font-size:1.45rem;margin:0 0 6px;color:#ffe98a
+  }
+  section h2 .em{font-size:1.5rem;line-height:1}
+  .sec-lead{color:var(--muted);margin:0 0 18px;font-size:.96rem}
+
+  .rule{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--gold-deep);
+    border-radius:12px;
+    padding:14px 16px;
+    margin:12px 0;
+  }
+  .rule .rt{font-weight:700;color:#ffe1a3;display:block;margin-bottom:3px}
+  .rule p{margin:6px 0 0}
+  .rule.death{border-left-color:var(--red)}
+  .rule.good{border-left-color:var(--green)}
+  .rule.info{border-left-color:var(--blue)}
+
+  .tag{
+    display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;
+    text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle
+  }
+  .tag.new{background:var(--new);color:#0f2a12}
+  .tag.decide{background:#efbf5a;color:#3a2a00}
+
+  .note{font-size:.88rem;color:var(--muted);margin-top:6px;font-style:italic}
+
+  /* VOTE BLOCK */
+  .vote{
+    margin-top:16px;background:rgba(90,169,230,.07);
+    border:1px solid rgba(90,169,230,.4);border-radius:12px;padding:18px
+  }
+  .vote-head{font-weight:800;color:#bfe0ff;margin-bottom:14px;font-size:1.02rem}
+  .vote-qs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+  @media(max-width:560px){.vote-qs{grid-template-columns:1fr}}
+  .vote-q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .vq-label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin-bottom:8px}
+  .vq-opts{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{cursor:pointer;background:#1b1a16;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-weight:700;font-size:.9rem;color:var(--text);transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--gold)}
+  .chip.sel{background:var(--gold);color:#3a2a00;border-color:var(--gold)}
+  .vlabel{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:0 0 6px}
+  .vinput{width:100%;background:#1b1a16;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px 12px;font-size:.96rem;font-family:inherit;margin-bottom:16px}
+  .vinput:focus{outline:none;border-color:var(--gold)}
+
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--gold);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+  tbody tr:hover{background:rgba(232,185,35,.05)}
+  td.cap{font-weight:800;color:#ffe1a3;text-align:right;white-space:nowrap}
+
+  /* POINTS */
+  .pts-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.pts-grid{grid-template-columns:1fr}}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .pcard h3{margin:0 0 4px;font-size:1.05rem;color:#ffe1a3}
+  .pcard .cap-note{font-size:.8rem;color:var(--muted);margin-bottom:10px}
+  .pline{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+  .pline:last-child{border-bottom:none}
+  .pline .v{font-weight:800;color:var(--green);white-space:nowrap}
+  .pline .v.neg{color:var(--muted)}
+
+  /* PROPOSAL FORM */
+  .builder{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .builder label{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin:14px 0 6px}
+  .builder input,.builder select,.builder textarea{
+    width:100%;background:#1b1a16;border:1px solid var(--line);border-radius:9px;
+    color:var(--text);padding:11px 12px;font-size:.96rem;font-family:inherit
+  }
+  .builder textarea{min-height:96px;resize:vertical}
+  .builder input:focus,.builder select:focus,.builder textarea:focus{outline:none;border-color:var(--gold)}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{
+    cursor:pointer;border:none;border-radius:10px;padding:12px 18px;font-size:.95rem;font-weight:700;
+    font-family:inherit;transition:.15s;display:inline-flex;align-items:center;gap:8px
+  }
+  .btn-wa{background:#25D366;color:#052e16}
+  .btn-copy{background:var(--gold);color:#3a2a00}
+  .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  button:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .preview{
+    margin-top:16px;background:#1b1a16;border:1px dashed var(--line);border-radius:10px;
+    padding:14px;font-size:.9rem;white-space:pre-wrap;color:var(--muted);min-height:40px
+  }
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:var(--green);color:#062a10;font-weight:700;padding:12px 20px;border-radius:10px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:50
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px;padding:0 18px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:.8rem}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="badge-top">Reglas oficiales</span>
+  <h1>🏆 HeartGold Randomlocke</h1>
+  <p class="subtitle">El reglamento completo del reto. Léelo, y si quieres cambiar o mejorar algo, usa el generador de propuestas del final para mandarlo al grupo.</p>
+  <div class="hero-meta">
+    <span>💀 <b>15 vidas</b> por partida</span>
+    <span>🎮 Modo <b>Set</b> obligatorio</span>
+    <span>💰 Entrada <b>5€</b> · Reenganche <b>3€</b></span>
+    <span>🏅 Locke + <b>Torneo PVP</b></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <a href="#vidas">Vidas</a>
+    <a href="#piedad">Piedad</a>
+    <a href="#capturas">Capturas</a>
+    <a href="#motes">Motes</a>
+    <a href="#objetos">Objetos</a>
+    <a href="#prohibiciones">Prohibiciones</a>
+    <a href="#caps">Level Caps</a>
+    <a href="#randomizer">Randomizer</a>
+    <a href="#pvp">Torneo PVP</a>
+    <a href="#puntos">Puntos</a>
+    <a href="#dinero">Dinero</a>
+    <a href="#propuestas">✍️ Proponer cambio</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- VIDAS -->
+  <section id="vidas">
+    <h2><span class="em">💀</span> Vidas y Resets — Pool de 15 muertes</h2>
+    <p class="sec-lead">Empiezas cada partida con un total de <b>15 vidas</b> compartidas por todo tu equipo.</p>
+
+    <div class="rule death">
+      <span class="rt">Muerte individual</span>
+      <p>Si un Pokémon cae debilitado en combate, cuenta como <b>1 muerte</b> y se envía permanentemente a la caja <b>CEMENTERIO</b>.</p>
+    </div>
+    <div class="rule death">
+      <span class="rt">Reset por límite de muertes</span>
+      <p>Si se te muere el Pokémon número <b>16</b>, la partida termina al instante.</p>
+    </div>
+    <div class="rule death">
+      <span class="rt">Reset por Wipeout sin banquillo</span>
+      <p>Si sufres un Wipeout (mueren los 6 de tu equipo) y en el PC no te quedan Pokémon vivos suficientes para continuar la aventura (o te quedas bloqueado sin poder usar MOs), estás eliminado.</p>
+    </div>
+  </section>
+
+  <!-- PIEDAD -->
+  <section id="piedad">
+    <h2><span class="em">🛡️</span> Cláusula de Piedad</h2>
+    <p class="sec-lead">Regla anti-frustración contra muertes injustas.</p>
+    <div class="rule info">
+      <span class="rt">Autodestrucción / Explosión / Mismo Destino / Legado (salvaje)</span>
+      <p>Si un Pokémon <b>salvaje</b> usa uno de estos movimientos y debilita a uno de los tuyos: ese Pokémon va al CEMENTERIO igualmente (lo pierdes), pero <b>NO resta vida</b> a tu marcador de 15.</p>
+      <p class="note">Si te lo hace un ENTRENADOR, sí descuenta vida normalmente.</p>
+    </div>
+  </section>
+
+  <!-- CAPTURAS -->
+  <section id="capturas">
+    <h2><span class="em">🎁</span> Capturas</h2>
+    <p class="sec-lead">Un encuentro por zona, con estas excepciones.</p>
+
+    <div class="rule good">
+      <span class="rt">Fósiles y regalos = captura extra</span>
+      <p>Todos los Pokémon regalados (inicial, Eevee, Togepi…) y los fósiles <b>NO consumen</b> el encuentro de la zona: son capturas extra.</p>
+    </div>
+    <div class="rule">
+      <span class="rt">Master Ball (captura extra limitada)</span>
+      <p>Si encuentras una Master Ball en el suelo, concede una captura extra, pero debes usarla <b>SÍ O SÍ</b> en el primer Pokémon salvaje que aparezca justo después de encontrarla. No puedes guardarla para buscar uno concreto.</p>
+    </div>
+    <div class="rule">
+      <span class="rt">Cláusula de duplicados (Dupes ilimitada)</span>
+      <p>Si el primer Pokémon de una ruta es de una línea evolutiva que ya capturaste (vivo o en el cementerio), <b>nunca</b> cuenta como captura. Puedes huir hasta que salga uno completamente nuevo en esa ruta.</p>
+    </div>
+    <div class="rule good">
+      <span class="rt">Cláusula shiny</span>
+      <p>Cualquier Pokémon <b>shiny</b> puede capturarse siempre, aunque rompa la dupes clause o ya tengas el encuentro de esa zona. La suerte se premia.</p>
+    </div>
+    <div class="rule death">
+      <span class="rt">Legendarios prohibidos</span>
+      <p>Los <b>legendarios NO se pueden capturar ni usar</b> en ningún momento, aunque aparezcan como encuentro aleatorio de una ruta. Si sale uno, se ignora (no cuenta como encuentro de la zona).</p>
+    </div>
+    <div class="rule">
+      <span class="rt">Cap de pseudo-legendarios</span>
+      <p>Máximo <b>1</b> pseudo-legendario activo en el equipo de 6 (Dragonite, Tyranitar, Metagross, Salamence, Garchomp, etc.). Puedes capturar más, pero solo uno puede estar en el equipo a la vez.</p>
+    </div>
+  </section>
+
+  <!-- MOTES -->
+  <section id="motes">
+    <h2><span class="em">🏷️</span> Ley del Mote</h2>
+    <div class="rule death">
+      <span class="rt">⚠️ Mote obligatorio</span>
+      <p>Todos los Pokémon capturados deben llevar mote <b>obligatoriamente</b> (pueden elegirlo los compañeros del grupo).</p>
+    </div>
+    <div class="rule death">
+      <span class="rt">Sanción</span>
+      <p>Si un Pokémon entra a combatir <b>sin mote</b> por despiste y realiza cualquier movimiento, <b>SE CONSIDERA MUERTO AUTOMÁTICAMENTE</b>: va al cementerio y resta 1 vida al marcador.</p>
+    </div>
+  </section>
+
+  <!-- OBJETOS -->
+  <section id="objetos">
+    <h2><span class="em">🎒</span> Límite de objetos en combate</h2>
+    <div class="rule">
+      <span class="rt">Máximo 2 objetos por combate importante</span>
+      <p>En Líderes, Rival, Ejecutivo Rocket o Liga: máximo <b>2 objetos en total</b>. Es cómputo conjunto entre curativos (Pociones, Antídotos…) y objetos de boosteo (Ataque X, Defensa X, Especial X…).</p>
+    </div>
+  </section>
+
+  <!-- PROHIBICIONES -->
+  <section id="prohibiciones">
+    <h2><span class="em">🚫</span> Prohibiciones globales</h2>
+    <p class="sec-lead">Aplican durante <b>toda la aventura y todos los combates</b> (incluido el torneo PVP).</p>
+    <div class="rule death">
+      <span class="rt">No combinar habilidad infalible + OHKO</span>
+      <p>Puedes usar <b>ataques OHKO</b> (Guillotina, Fisura…) y puedes usar Pokémon con <b>habilidad que impide fallar</b> (Sin Guardia / Ojo Compuesto…), pero <b>NUNCA los dos juntos en el mismo Pokémon</b>. Queda prohibido el combo que garantiza OHKOs sin fallo.</p>
+    </div>
+  </section>
+
+  <!-- LEVEL CAPS -->
+  <section id="caps">
+    <h2><span class="em">📊</span> Level Caps</h2>
+    <p class="sec-lead">Ningún Pokémon puede entrar al combate contra un Líder o Boss <b>superando</b> el nivel del Pokémon más fuerte de ese combate.</p>
+    <div class="rule info">
+      <span class="rt">⚠️ Niveles provisionales</span>
+      <p>Como el randomizer puede subir los niveles un %, <b>esta tabla es orientativa</b>. Los niveles definitivos se confirmarán y actualizarán aquí una vez empiece la partida.</p>
+    </div>
+    <table>
+      <thead><tr><th>Jefe / Líder</th><th>Zona</th><th>Nivel límite</th></tr></thead>
+      <tbody>
+        <tr><td>Pegaso</td><td>Ciudad Malva</td><td class="cap">Nv. 13</td></tr>
+        <tr><td>Antón</td><td>Pueblo Azalea</td><td class="cap">Nv. 17</td></tr>
+        <tr><td>Blanca</td><td>Ciudad Trigal</td><td class="cap">Nv. 19</td></tr>
+        <tr><td>Menti</td><td>Ciudad Iris</td><td class="cap">Nv. 25</td></tr>
+        <tr><td>Aníbal</td><td>Ciudad Orquídea</td><td class="cap">Nv. 31</td></tr>
+        <tr><td>Yasmina</td><td>Ciudad Olivo</td><td class="cap">Nv. 35</td></tr>
+        <tr><td>Fredo</td><td>Pueblo Caoba</td><td class="cap">Nv. 35</td></tr>
+        <tr><td>Débora</td><td>Ciudad Endrino</td><td class="cap">Nv. 41</td></tr>
+        <tr><td>Alto Mando y Lance</td><td>Liga Pokémon</td><td class="cap">Nv. 50</td></tr>
+      </tbody>
+    </table>
+    <div class="rule death" style="margin-top:16px">
+      <span class="rt">🚫 Sanción</span>
+      <p>Si un Pokémon supera el nivel límite grindeando por error, <b>no puede alinearse</b> en el combate de ese Líder.</p>
+    </div>
+  </section>
+
+  <!-- RANDOMIZER -->
+  <section id="randomizer">
+    <h2><span class="em">🎲</span> Randomizer y seed</h2>
+    <div class="rule">
+      <span class="rt">Seed distinto por jugador</span>
+      <p>Cada jugador juega con su <b>propio seed</b>. Al hacer <b>reset</b>, se vuelve a randomizar (seed nuevo).</p>
+    </div>
+    <div class="rule good">
+      <span class="rt">Evoluciones por intercambio → por nivel</span>
+      <p>Las evoluciones que requieren intercambio pasan a evolucionar <b>por nivel</b> (ajustado en el randomizer). Si hay algún fallo, se corrige metiéndolas con <b>PokeHex</b>.</p>
+    </div>
+    <div class="rule death">
+      <span class="rt">Anti-trampas: avanzar solo en Discord</span>
+      <p>Solo se puede avanzar en el locke estando <b>conectado en Discord compartiendo pantalla con otro participante</b> del locke. <b>No se puede avanzar en solitario.</b></p>
+    </div>
+  </section>
+
+  <!-- PVP -->
+  <section id="pvp">
+    <h2><span class="em">⚔️</span> Torneo PVP Final</h2>
+    <p class="sec-lead">Al completar la Liga, torneo a <b>Nivel 50</b> entre los supervivientes de cada jugador.</p>
+    <div class="rule">
+      <span class="rt">Cláusula de combate</span>
+      <p>Se aplica la <b>Sleep Clause</b>: no puedes tener dormidos a 2 Pokémon rivales a la vez.</p>
+    </div>
+    <div class="rule info">
+      <span class="rt">Formato</span>
+      <p>Solo pueden competir los Pokémon <b>supervivientes</b> de tu partida. Objetos equipados permitidos (1 por Pokémon).</p>
+    </div>
+
+    <div class="vote">
+      <div class="vote-head">🗳️ En votación — a decidir por el grupo</div>
+      <label class="vlabel" for="vName">Tu nombre</label>
+      <input id="vName" class="vinput" type="text" placeholder="Ej: Jorge">
+      <div class="vote-qs">
+        <div class="vote-q">
+          <span class="vq-label">Tamaño del combate</span>
+          <div class="vq-opts" data-group="tamano">
+            <span class="chip" data-val="6v6" onclick="pick(this)">6v6</span>
+            <span class="chip" data-val="4v4" onclick="pick(this)">4v4</span>
+          </div>
+        </div>
+        <div class="vote-q">
+          <span class="vq-label">Modalidad</span>
+          <div class="vq-opts" data-group="modalidad">
+            <span class="chip" data-val="Individuales (Singles)" onclick="pick(this)">Individuales (Singles)</span>
+            <span class="chip" data-val="Dobles" onclick="pick(this)">Dobles</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn-copy" onclick="sendVote()">✅ Enviar mi voto</button>
+      <p class="note" id="voteMsg" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <!-- PUNTOS -->
+  <section id="puntos">
+    <h2><span class="em">🏅</span> Puntuación — Ganador del bote</h2>
+    <p class="sec-lead">Gana quien sume más puntos entre la <b>Fase Locke</b> y el <b>Torneo PVP</b>.</p>
+    <div class="pts-grid">
+      <div class="pcard">
+        <h3>A · Fase Locke</h3>
+        <div class="cap-note">Máximo 50 puntos</div>
+        <div class="pline"><span>Liga a la 1ª partida (0 reenganches)</span><span class="v">+15</span></div>
+        <div class="pline"><span>Liga a la 2ª partida (1 reenganche)</span><span class="v">+10</span></div>
+        <div class="pline"><span>Liga a la 3ª partida (2 reenganches)</span><span class="v">+5</span></div>
+        <div class="pline"><span>Liga a la 4ª partida o más</span><span class="v neg">+0</span></div>
+        <div class="pline"><span>Por cada vida no gastada de las 15</span><span class="v">+1</span></div>
+        <div class="pline"><span>Logro "Lealtad" (tu inicial llega vivo a la Liga)</span><span class="v">+8</span></div>
+        <div class="pline"><span>Logro "Liga Limpia" (por rival de la Liga sin muertes)</span><span class="v">+3</span></div>
+      </div>
+      <div class="pcard">
+        <h3>B · Torneo PVP</h3>
+        <div class="cap-note">Combates entre vosotros</div>
+        <div class="pline"><span>🥇 1º puesto</span><span class="v">+25</span></div>
+        <div class="pline"><span>🥈 2º puesto</span><span class="v">+18</span></div>
+        <div class="pline"><span>🥉 3º puesto</span><span class="v">+12</span></div>
+        <div class="pline"><span>4º puesto y resto</span><span class="v">+6</span></div>
+        <div class="pline"><span>Bonus por cada K.O. a un <b>Pokémon rival</b> en el torneo</span><span class="v">+1</span></div>
+        <h3 style="margin-top:16px">Desempate</h3>
+        <div class="pline"><span>1º En caso de empate: menos muertes en la partida definitiva</span><span class="v">—</span></div>
+        <div class="pline"><span>2º Si persiste: resultado head-to-head del torneo</span><span class="v">—</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DINERO -->
+  <section id="dinero">
+    <h2><span class="em">💰</span> Entrada, reenganches y plazos</h2>
+    <div class="rule">
+      <span class="rt">Entrada inicial — 5 €</span>
+      <p>Da derecho a tu 1ª partida con el pool de 15 vidas.</p>
+    </div>
+    <div class="rule">
+      <span class="rt">Reenganche — 3 €</span>
+      <p>Si gastas las 15 vidas o sufres un Wipeout sin poder continuar, puedes empezar de cero pagando 3 € extra al bote (con 15 vidas nuevas).</p>
+    </div>
+    <div class="rule info">
+      <span class="rt">📅 Fecha límite</span>
+      <p>La Fase Locke debe estar terminada el <b>domingo 2 de agosto a las 16:00</b>.</p>
+      <p>El <b>Torneo PVP</b> se jugará ese mismo domingo a las <b>18:00</b> <i>(hora provisional)</i>.</p>
+    </div>
+    <div class="rule good">
+      <span class="rt">Modo de combate</span>
+      <p>Ajuste del juego en modo <b>MANTENER (Set)</b> obligatorio para todos.</p>
+    </div>
+  </section>
+
+  <!-- PROPUESTAS -->
+  <section id="propuestas">
+    <h2><span class="em">✍️</span> ¿Quieres cambiar o mejorar una regla?</h2>
+    <p class="sec-lead">Rellena esto y <b>envía tu propuesta</b>. Llega en privado al organizador, que la valorará con el grupo.</p>
+    <div class="builder">
+      <label for="pName">Tu nombre</label>
+      <input id="pName" type="text" placeholder="Ej: Jorge" oninput="build()">
+
+      <label for="pRule">Regla que quieres cambiar</label>
+      <select id="pRule" onchange="build()">
+        <option>Vidas y Resets (15 muertes)</option>
+        <option>Cláusula de Piedad</option>
+        <option>Capturas / Dupes / Master Ball</option>
+        <option>Legendarios / cap de pseudos</option>
+        <option>Cláusula shiny</option>
+        <option>Ley del Mote</option>
+        <option>Límite de objetos en combate</option>
+        <option>Prohibiciones globales (habilidad infalible / OHKO)</option>
+        <option>Level Caps</option>
+        <option>Randomizer y seed</option>
+        <option>Anti-trampas (Discord)</option>
+        <option>Torneo PVP y Sleep Clause</option>
+        <option>Sistema de puntos</option>
+        <option>Dinero / reenganches / fecha límite</option>
+        <option>Regla nueva (no existe todavía)</option>
+      </select>
+
+      <label for="pType">Tipo de propuesta</label>
+      <select id="pType" onchange="build()">
+        <option>✏️ Modificar</option>
+        <option>➕ Añadir</option>
+        <option>❌ Eliminar</option>
+      </select>
+
+      <label for="pText">Tu propuesta (qué cambiarías y por qué)</label>
+      <textarea id="pText" placeholder="Ej: Subiría el pool a 18 vidas porque el randomizer hace los combates más impredecibles..." oninput="build()"></textarea>
+
+      <div class="preview" id="preview">Tu propuesta aparecerá aquí…</div>
+
+      <div class="btn-row">
+        <button class="btn-copy" onclick="sendProposal()">📨 Enviar propuesta</button>
+        <button class="btn-ghost" onclick="clearIt()">Limpiar</button>
+      </div>
+      <p class="note" id="propMsg" style="margin-top:10px"></p>
+    </div>
+    <p class="note" style="text-align:center;margin-top:14px">
+      💡 Tu propuesta llega en privado al organizador. Cuando haya acuerdo, se actualiza esta página.
+    </p>
+  </section>
+
+  <footer>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--red)"></span>Muerte / sanción</span>
+      <span><span class="dot" style="background:var(--green)"></span>A tu favor</span>
+      <span><span class="dot" style="background:var(--blue)"></span>Info / aclaración</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast">¡Copiado!</div>
+
+<script>
+  /* ================================================================
+     CONFIGURACIÓN — pega aquí la URL de tu Web App de Google Apps Script
+     (la que termina en /exec). Mientras esté vacía, los envíos avisan
+     de que aún no está conectado.
+     ================================================================ */
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbyaHyfZwid8N3V6w6ebIZ8jHi9P6XLZUfRkYTerO8eZezwdGystPlu-QWUED8i51UAp/exec";
+
+  // ---------- envío al Google Sheet ----------
+  async function postToSheet(payload){
+    if(!ENDPOINT){
+      return {ok:false, reason:'sin_config'};
+    }
+    try{
+      await fetch(ENDPOINT, {
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify(payload)
+      });
+      return {ok:true};
+    }catch(err){
+      return {ok:false, reason:'red'};
+    }
+  }
+  function msg(id, text, color){
+    const el=document.getElementById(id);
+    el.textContent=text; el.style.color=color; el.style.fontStyle='normal';
+  }
+
+  // ---------- PROPUESTAS ----------
+  function buildText(){
+    const name = (document.getElementById('pName').value || '(sin nombre)').trim();
+    const rule = document.getElementById('pRule').value;
+    const type = document.getElementById('pType').value;
+    const text = (document.getElementById('pText').value || '').trim();
+    return `📌 Regla: ${rule}\n🔧 Tipo: ${type}\n💬 ${text || '(escribe tu propuesta)'}`;
+  }
+  function build(){
+    document.getElementById('preview').textContent = buildText();
+  }
+  async function sendProposal(){
+    const name=(document.getElementById('pName').value||'').trim();
+    const text=(document.getElementById('pText').value||'').trim();
+    if(!name){ msg('propMsg','⚠️ Pon tu nombre antes de enviar.', '#e0533d'); return; }
+    if(!text){ msg('propMsg','⚠️ Escribe tu propuesta antes de enviar.', '#e0533d'); return; }
+    msg('propMsg','Enviando…', '#b6ad97');
+    const r=await postToSheet({
+      tipo:'propuesta',
+      nombre:name,
+      regla:document.getElementById('pRule').value,
+      tipoCambio:document.getElementById('pType').value,
+      texto:text
+    });
+    if(r.ok){ msg('propMsg','✅ ¡Propuesta enviada! Gracias.', '#5bbd6a'); clearIt(); }
+    else if(r.reason==='sin_config'){ msg('propMsg','⚙️ Aún no está conectada la hoja. Avisa al organizador.', '#efbf5a'); }
+    else{ msg('propMsg','❌ No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.', '#e0533d'); }
+  }
+  function clearIt(){
+    document.getElementById('pName').value='';
+    document.getElementById('pText').value='';
+    document.getElementById('pRule').selectedIndex=0;
+    document.getElementById('pType').selectedIndex=0;
+    build();
+  }
+
+  // ---------- VOTACIÓN ----------
+  const voteSel={tamano:'', modalidad:''};
+  function pick(el){
+    const group=el.parentElement.getAttribute('data-group');
+    el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+    el.classList.add('sel');
+    voteSel[group]=el.getAttribute('data-val');
+  }
+  async function sendVote(){
+    const name=(document.getElementById('vName').value||'').trim();
+    if(!name){ msg('voteMsg','⚠️ Pon tu nombre antes de votar.', '#e0533d'); return; }
+    if(!voteSel.tamano || !voteSel.modalidad){ msg('voteMsg','⚠️ Elige una opción en cada pregunta.', '#e0533d'); return; }
+    msg('voteMsg','Enviando…', '#b6ad97');
+    const r=await postToSheet({
+      tipo:'voto',
+      nombre:name,
+      tamano:voteSel.tamano,
+      modalidad:voteSel.modalidad
+    });
+    if(r.ok){ msg('voteMsg','✅ ¡Voto registrado! Gracias.', '#5bbd6a'); }
+    else if(r.reason==='sin_config'){ msg('voteMsg','⚙️ Aún no está conectada la hoja. Avisa al organizador.', '#efbf5a'); }
+    else{ msg('voteMsg','❌ No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.', '#e0533d'); }
+  }
+
+  build();
+</script>
+</body>
+</html>
